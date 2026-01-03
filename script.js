@@ -141,8 +141,13 @@ window.addEventListener('scroll', () => {
     if (window.innerWidth > 768) {
         const scrolled = window.pageYOffset;
         const hero = document.querySelector('.hero');
-        if (hero && scrolled < window.innerHeight) {
+        const heroHeight = hero ? hero.offsetHeight : 0;
+        // Only apply parallax when hero is in viewport
+        if (hero && scrolled < heroHeight) {
             hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        } else if (hero) {
+            // Reset transform when scrolled past hero
+            hero.style.transform = '';
         }
     }
 }, { passive: true });
